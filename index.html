@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2a33a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Naam Lekhan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Naam lekhan notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE devotional everyday practice: calm, warm, unhurried
+   IDEA a ruled school notebook used for naam lekhan, filled line by line in ink
+   PICTURE the notebook page itself, written on live by a pen, symbol after symbol
+   COLOUR saffron desk, white paper with blue rules and a red margin, blue/red/black ink; night: deep maroon desk
+   TYPE Mukta for the interface and count, Kalam (hand lettering) on the page
+   LAYOUT laptop: page left 3/5, count and controls right; phone: title, page, controls */
+:root{color-scheme:light dark;--bg:light-dark(#f2a33a,#2b0f0a);--ink:light-dark(#2a1405,#fbe6c8);--soft:light-dark(#5a3410,#e2b98a);--panel:light-dark(#f8c675,#3b1810);--edge:light-dark(#c97c19,#6b2e1c);--btn:light-dark(#2a1405,#f2a33a);--btnink:light-dark(#fff4e2,#2b0f0a);--paper:#fffdf6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.05;letter-spacing:-.02em}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-top:clamp(20px,3vw,36px);padding-bottom:14px;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+</style>
+<header class="band top">
+<h1>Naam lekhan notebook</h1>
+<p>Each one is written live with the pen, line after line, page after page, until your count is reached. Works offline, and keeps counting by the clock even while the app is closed. Pause stops it.</p>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);max-width:1240px;margin:0 auto;padding-bottom:40px;align-items:start}
+.book{position:relative;width:100%;aspect-ratio:1/1.3;border-radius:4px 10px 10px 4px;background:var(--paper);box-shadow:6px 7px 0 var(--edge)}
+.book canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px 18px 20px;display:grid;gap:14px}
+.count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.count b{font-size:clamp(56px,8vw,84px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.count span{font-size:18px;color:var(--soft)}
+.bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:5px;transition:width .4s}
+#status{margin:0;font-size:20px;font-weight:600}
+#meta{margin:-8px 0 0;color:var(--soft);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.panel h2{font-size:16px;font-weight:600;margin-top:4px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main-btn{background:var(--btn);color:var(--btnink);border-color:var(--btn);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:Kalam,Mukta,sans-serif;font-size:18px}
+.chips button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+input[type=text],input[type=number]{font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--edge);background:var(--paper);color:#2a1405;width:100%}
+form.row input{flex:1 1 140px}
+label.sl{display:grid;gap:2px;font-size:15px}
+label.sl span{display:flex;justify-content:space-between}
+label.sl output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:#2a1405;height:32px}
+:root[data-theme=dark] input[type=range]{accent-color:#f2a33a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:#f2a33a}}
+.ink button{width:44px;padding:0;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--edge)}
+.ink button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.pad{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--paper);color:#2a1405}
+.pad canvas{width:100%;aspect-ratio:3/2;border:1px dashed #9cb7d8;border-radius:8px;touch-action:none;cursor:crosshair;background:#fffdf6}
+.pad button{color:#2a1405;border-color:#2a1405}
+.pad .err{color:#b3261e;font-size:14px;min-height:1em;margin:0}
+.note{font-size:14px;color:var(--soft);margin:0}
+@media (max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band main">
+<div class="book" id="book" role="img" aria-label="Notebook page being written live"><canvas id="paper"></canvas><canvas id="live"></canvas></div>
+<aside class="panel">
+<div class="count" aria-live="polite"><b id="n">0</b><span>of <span id="tgtTxt">1,000</span> written</span></div>
+<div class="bar"><i id="bar"></i></div>
+<p id="status">Getting the page ready</p>
+<p id="meta"></p>
+<div class="row"><button id="pp" class="main-btn">Pause</button><button id="over">Start over</button></div>
+
+<h2>What to write</h2>
+<div class="chips" id="chips"></div>
+<form class="row" id="addf"><input type="text" id="addname" maxlength="24" placeholder="सीता राम" aria-label="Name or mantra to add"><button type="submit">Add</button></form>
+<div class="row"><button id="drawbtn" type="button">Draw your own</button><button id="rm" type="button" hidden>Remove this one</button></div>
+<div class="pad" id="pad" hidden>
+<canvas id="padc" aria-label="Drawing area for a new symbol"></canvas>
+<input type="text" id="padname" maxlength="24" value="My symbol" aria-label="Name for the drawn symbol">
+<div class="row"><button type="button" id="pundo">Undo</button><button type="button" id="pclear">Clear</button><button type="button" id="psave">Save</button><button type="button" id="pcancel">Cancel</button></div>
+<p class="err" id="perr"></p>
+</div>
+
+<h2>Pace</h2>
+<label class="sl"><span>Pen writes one in <output id="drawOut">0.8 s</output></span><input type="range" id="draw" min="0.2" max="20" step="0.1" value="0.8"></label>
+<label class="sl"><span>Pause between <output id="restOut">0.3 s</output></span><input type="range" id="rest" min="0" max="10" step="0.1" value="0.3"></label>
+<label class="sl"><span>How many</span><input type="number" id="target" min="1" max="100000" step="1" value="1000"></label>
+
+<h2>Ink</h2>
+<div class="row ink" id="inks"></div>
+<p class="note">Each name or symbol keeps its own count, saved on this device.</p>
+</aside>
+</main>
+
+<script>
+{
+const PRESETS = [{"id":"combo","label":"Ψअ राम ॐ","aspect":4.884,"width":0.06,"strokes":[[87,92,87,296,92,302,92,318,109,340,109,351,142,384,214,417,230,423,313,423,318,428,318,555,324,561,324,616,329,621,329,665,335,671,335,891,329,897],[324,423,406,423,417,412,439,406,456,390,456,373,472,357,478,291,489,274,489,203,494,197,494,175,506,159,506,103],[500,159,500,159],[494,170,494,170],[472,329,472,329],[467,357,467,357],[450,390,450,390],[417,417,417,417],[406,417,406,417],[318,417,318,142,313,137,313,98],[318,423,318,423],[214,412,214,412],[203,406,203,406],[192,401,192,401],[181,395,181,395],[137,384,131,379],[114,362,109,357],[103,340,103,340],[638,522,671,522,698,500,737,489,764,494,808,517,825,533,825,550,836,572,836,594,847,610,847,654,841,671,825,687,775,709,737,709,731,715,682,715,665,709],[775,704,775,704],[803,693,803,693],[814,687,814,687],[825,682,825,682],[836,682,836,682],[852,610,858,605,996,605,1007,616,1007,627,1018,643,1023,715,1029,720,1029,770],[1001,605,990,566,985,500,990,494,996,417,1012,406,1144,406,1150,412,1194,412,1199,417,1260,417,1266,412,1304,412,1310,406,1425,406,1431,412],[996,412,990,406,781,406,775,412],[825,555,825,555],[819,522,814,517],[803,511,803,511],[792,506,792,506],[781,500,781,500],[770,494,770,494],[709,494,709,494],[698,506,698,506],[1971,136,2338,136,2344,142,2344,391,2332,432,2302,462,2279,473,2249,473,2243,479,2154,479,2143,491,2143,503,2149,509,2160,568,2178,598,2367,834],[2326,787,2326,787],[2267,716,2267,716],[2160,574,2160,574],[2137,485,2119,473,2107,473,2107,467,2054,420,2036,391],[2060,420,2060,420],[2143,485,2143,485],[2291,462,2291,462],[2314,456,2326,444],[2350,136,2640,136,2646,142,2646,840],[2651,136,2953,136,2959,142,2959,503,2965,509,3314,509,3320,515,3320,840],[3320,509,3320,142,3326,136,3427,136],[3320,136,2959,136],[2959,509,2936,533,2936,550,2959,609],[2936,527,2947,515],[2646,136,2646,136],[2344,136,2344,136],[4399,190,4403,219,4448,269,4487,288,4526,293,4531,298,4610,293,4654,274,4694,239,4709,210,4709,195],[4699,219,4699,219],[4684,254,4679,259],[4664,269,4664,269],[4635,279,4635,279],[4467,274,4467,274],[4433,259,4418,244],[3995,677,4000,692,4074,795,4123,845,4182,879,4207,879,4212,884,4275,879,4295,864,4305,864,4330,840,4344,805,4344,776,4349,771,4344,756,4344,682,4339,677,4344,667,4413,662,4463,643,4600,515,4610,515,4620,505,4674,500,4709,515,4738,544,4763,598,4763,623,4773,657,4773,692,4768,697,4768,741,4758,761,4758,776,4743,805,4709,840,4689,849,4664,849,4659,854,4620,849,4590,835,4581,815,4581,781],[4595,840,4595,840],[4605,840,4605,840],[4718,835,4738,815],[4748,800,4748,800],[4748,790,4748,790],[4704,510,4704,510],[4694,505,4694,505],[4610,510,4610,510],[4600,520,4600,520],[4571,544,4497,618],[4433,653,4433,653],[4339,667,4300,638,4271,623,4246,618,4231,598,4226,603,4167,608],[4236,594,4251,559,4280,525,4285,485,4290,480,4285,426,4275,402,4266,392,4266,382,4256,372,4226,352,4148,347,4093,367,4044,406],[4226,357,4226,357],[4241,367,4241,367],[4256,377,4261,382],[4271,392,4271,392],[4275,411,4275,411],[4271,544,4261,554],[4236,589,4236,589],[4236,598,4236,598],[4300,643,4300,643],[4310,643,4310,643],[4320,657,4320,657],[4330,657,4330,657],[4330,830,4330,830],[4325,840,4325,840],[4305,859,4305,859],[4295,869,4295,869],[4162,864,4162,864],[4123,840,4123,840]]},{"id":"mine","label":"Your symbol","aspect":1.529,"width":0.0594,"strokes":[[87,92,87,296,92,302,92,318,109,340,109,351,142,384,214,417,230,423,313,423,318,428,318,555,324,561,324,616,329,621,329,665,335,671,335,891,329,897],[324,423,406,423,417,412,439,406,456,390,456,373,472,357,478,291,489,274,489,203,494,197,494,175,506,159,506,103],[500,159,500,159],[494,170,494,170],[472,329,472,329],[467,357,467,357],[450,390,450,390],[417,417,417,417],[406,417,406,417],[318,417,318,142,313,137,313,98],[318,423,318,423],[214,412,214,412],[203,406,203,406],[192,401,192,401],[181,395,181,395],[137,384,131,379],[114,362,109,357],[103,340,103,340],[638,522,671,522,698,500,737,489,764,494,808,517,825,533,825,550,836,572,836,594,847,610,847,654,841,671,825,687,775,709,737,709,731,715,682,715,665,709],[775,704,775,704],[803,693,803,693],[814,687,814,687],[825,682,825,682],[836,682,836,682],[852,610,858,605,996,605,1007,616,1007,627,1018,643,1023,715,1029,720,1029,770],[1001,605,990,566,985,500,990,494,996,417,1012,406,1144,406,1150,412,1194,412,1199,417,1260,417,1266,412,1304,412,1310,406,1425,406,1431,412],[996,412,990,406,781,406,775,412],[825,555,825,555],[819,522,814,517],[803,511,803,511],[792,506,792,506],[781,500,781,500],[770,494,770,494],[709,494,709,494],[698,506,698,506]]},{"id":"ram","label":"राम","aspect":1.74,"width":0.0947,"strokes":[[142,136,509,136,515,142,515,391,503,432,473,462,450,473,420,473,414,479,325,479,314,491,314,503,320,509,331,568,349,598,538,834],[497,787,497,787],[438,716,438,716],[331,574,331,574],[308,485,290,473,278,473,278,467,225,420,207,391],[231,420,231,420],[314,485,314,485],[462,462,462,462],[485,456,497,444],[521,136,811,136,817,142,817,840],[822,136,1124,136,1130,142,1130,503,1136,509,1485,509,1491,515,1491,840],[1491,509,1491,142,1497,136,1598,136],[1491,136,1130,136],[1130,509,1107,533,1107,550,1130,609],[1107,527,1118,515],[817,136,817,136],[515,136,515,136]]},{"id":"shriram","label":"श्री राम","aspect":2.423,"width":0.0721,"strokes":[[108,342,234,342,239,347,239,360,234,365,234,423,239,428,239,446,297,527,270,559,180,604,171,604,158,613,140,613,117,604],[279,545,293,532],[302,527,329,527,369,572,459,640,468,662,477,671,509,662,527,662,532,658,554,658,577,649,595,649,599,653,599,878],[599,649,599,347,604,342,811,342,815,347,815,874],[820,342,901,342],[820,338,815,234,806,207,784,167,743,131,716,117,703,117,685,108,604,108,563,122,536,140,514,162,500,198,505,239,527,284,527,302,536,333,545,342,599,342],[541,342,401,342,392,351,401,369,401,419,396,423,392,464,333,523,333,527,347,514],[351,500,351,500],[387,464,387,464],[387,347,374,347,369,342,261,342,257,347,243,347],[392,347,392,347],[505,243,505,243],[505,180,505,180],[518,162,523,158],[541,135,541,135],[703,113,703,113],[730,126,730,126],[788,171,788,171],[815,342,815,342],[473,676,464,698,279,793],[293,784,293,784],[302,779,302,779],[311,775,311,775],[369,743,369,743],[378,739,378,739],[387,734,387,734],[437,707,437,707],[446,703,446,703],[455,698,455,698],[464,694,464,694],[414,604,414,604],[392,586,392,586],[351,559,351,559],[261,482,261,482],[248,464,248,464],[243,455,243,455],[1203,342,1482,342,1486,347,1486,536,1477,568,1455,590,1437,599,1414,599,1410,604,1342,604,1333,613,1333,622,1338,626,1347,671,1360,694,1505,874],[1473,838,1473,838],[1428,784,1428,784],[1383,725,1383,725],[1347,676,1347,676],[1329,608,1315,599,1306,599,1306,595,1270,563,1252,536],[1333,608,1333,608],[1446,590,1446,590],[1464,586,1473,577],[1491,342,1712,342,1716,347,1716,878],[1721,342,1955,342,1959,347,1959,622,1964,626,2230,626,2234,631,2234,878],[2234,626,2234,347,2239,342,2315,342],[2234,342,1959,342],[1959,626,1941,644,1941,658,1959,703],[1941,640,1950,631],[1716,342,1716,342],[1486,342,1486,342]]},{"id":"om","label":"ॐ","aspect":1.015,"width":0.0767,"strokes":[[530,190,534,219,579,269,618,288,657,293,662,298,741,293,785,274,825,239,840,210,840,195],[830,219,830,219],[815,254,810,259],[795,269,795,269],[766,279,766,279],[598,274,598,274],[564,259,549,244],[126,677,131,692,205,795,254,845,313,879,338,879,343,884,406,879,426,864,436,864,461,840,475,805,475,776,480,771,475,756,475,682,470,677,475,667,544,662,594,643,731,515,741,515,751,505,805,500,840,515,869,544,894,598,894,623,904,657,904,692,899,697,899,741,889,761,889,776,874,805,840,840,820,849,795,849,790,854,751,849,721,835,712,815,712,781],[726,840,726,840],[736,840,736,840],[849,835,869,815],[879,800,879,800],[879,790,879,790],[835,510,835,510],[825,505,825,505],[741,510,741,510],[731,520,731,520],[702,544,628,618],[564,653,564,653],[470,667,431,638,402,623,377,618,362,598,357,603,298,608],[367,594,382,559,411,525,416,485,421,480,416,426,406,402,397,392,397,382,387,372,357,352,279,347,224,367,175,406],[357,357,357,357],[372,367,372,367],[387,377,392,382],[402,392,402,392],[406,411,406,411],[402,544,392,554],[367,589,367,589],[367,598,367,598],[431,643,431,643],[441,643,441,643],[451,657,451,657],[461,657,461,657],[461,830,461,830],[456,840,456,840],[436,859,436,859],[426,869,426,869],[293,864,293,864],[254,840,254,840]]}];
+const INKS = [["Blue","#1b2f8f"],["Red","#c0161d"],["Black","#1b1b1b"]];
+const KEY = "naamLekhan.v1";
+const $ = id => document.getElementById(id);
+let S = {variant:"combo", ink:"#1b2f8f", draw:.8, rest:.3, custom:[], prog:{}, v:3};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { S = Object.assign(S, s); if (s.v !== 2 && s.v !== 3) { S.draw = .8; S.rest = .3; } if (s.v !== 3) S.variant = "combo"; S.v = 3; } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const fmt = n => n.toLocaleString("en-IN");
+const all = () => PRESETS.concat(S.custom);
+const cur = () => all().find(v => v.id === S.variant) || PRESETS[0];
+const prog = () => (S.prog[cur().id] ||= {count:0, target:1000});
+let paused = !!S.paused, away = null, wl = null;
+const anchor = () => { S.run = {id:S.variant, t:Date.now(), n:prog().count}; save(); };
+if (!S.run || S.run.id !== S.variant) anchor();
+
+const cache = {};
+function prep(v) {
+  const k = v.id + (v.kind === "text" ? S.ink : "");
+  if (cache[k]) return cache[k];
+  let p;
+  if (v.kind === "text") {
+    const fs = 160, c = document.createElement("canvas"), x = c.getContext("2d");
+    x.font = `700 ${fs}px Kalam, Mukta, sans-serif`;
+    const w = Math.ceil(x.measureText(v.label).width) + 40, h = Math.round(fs * 1.5);
+    c.width = w; c.height = h;
+    x.font = `700 ${fs}px Kalam, Mukta, sans-serif`; x.fillStyle = S.ink; x.textBaseline = "middle"; x.fillText(v.label, 20, h * 0.55);
+    const d = x.getImageData(0, 0, w, h).data; let y0 = h, y1 = 0, x0 = w, x1 = 0; const mid = [];
+    for (let i = 0; i < w; i++) { const ys = []; for (let j = 0; j < h; j++) if (d[(j * w + i) * 4 + 3] > 90) { ys.push(j); if (j < y0) y0 = j; if (j > y1) y1 = j; if (i < x0) x0 = i; if (i > x1) x1 = i; } mid.push(ys.length ? ys[ys.length >> 1] : -1); }
+    if (x1 <= x0) { x0 = 0; x1 = w - 1; y0 = 0; y1 = h - 1; }
+    p = {kind:"text", c, x0, y0, bw:x1 - x0 + 1, bh:y1 - y0 + 1, mid, aspect:(x1 - x0 + 1) / (y1 - y0 + 1)};
+  } else {
+    const st = v.strokes.map(s => { const pts = []; for (let i = 0; i < s.length; i += 2) pts.push([s[i] / 1000, s[i + 1] / 1000]); return pts; });
+    let total = 0; const segs = [];
+    st.forEach((pts, si) => { for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push([si, i, total, L]); total += L; } if (pts.length === 1) segs.push([si, 0, total, 0]); });
+    p = {kind:"path", st, segs, total:total || 1, aspect:v.aspect, width:Math.min(v.width, .07)};
+  }
+  return cache[k] = p;
+}
+
+const book = $("book"), pc = $("paper"), lc = $("live"), px = pc.getContext("2d"), lx = lc.getContext("2d");
+let G = null;
+function geom() {
+  const W = book.clientWidth, H = book.clientHeight, p = prep(cur());
+  const left = W * .14, right = W * .05, top = H * .12, rows = 11, rh = (H - top - H * .03) / rows;
+  const sh = rh * .68, sw = p.aspect * sh, gap = sh * .45;
+  const cols = Math.max(1, Math.floor((W - left - right + gap) / (sw + gap)));
+  return G = {W, H, left, right, top, rows, rh, sh, sw, cols, cellW:(W - left - right) / cols, cap:rows * cols};
+}
+const rnd = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
+function place(i) {
+  const j = i % G.cap, r = Math.floor(j / G.cols), c = j % G.cols;
+  const s = G.sh * (1 + (rnd(i, 3) - .5) * .06);
+  return {x:G.left + c * G.cellW + (G.cellW - G.sw) / 2 + (rnd(i, 1) - .5) * G.cellW * .08, y:G.top + (r + 1) * G.rh - s - G.rh * .1 + (rnd(i, 2) - .5) * G.rh * .06, s, rot:(rnd(i, 4) - .5) * .05};
+}
+function sizeCanvas(c, x) { const d = devicePixelRatio || 1; c.width = Math.round(G.W * d); c.height = Math.round(G.H * d); x.setTransform(d, 0, 0, d, 0, 0); }
+
+function drawPaper(page) {
+  px.clearRect(0, 0, G.W, G.H);
+  px.fillStyle = "#fffdf6"; px.fillRect(0, 0, G.W, G.H);
+  px.strokeStyle = "#a9c3e3"; px.lineWidth = 1;
+  for (let r = 0; r <= G.rows; r++) { const y = Math.round(G.top + r * G.rh) + .5; px.beginPath(); px.moveTo(0, y); px.lineTo(G.W, y); px.stroke(); }
+  px.strokeStyle = "#e3626a"; px.lineWidth = 1.5; px.beginPath(); px.moveTo(G.left - 10, 0); px.lineTo(G.left - 10, G.H); px.stroke();
+  px.fillStyle = "#6c7a92"; px.font = `${Math.max(13, G.W * .03)}px Kalam, Mukta, sans-serif`; px.textBaseline = "middle";
+  px.textAlign = "right"; px.fillText(`Page ${page + 1} of ${fmt(Math.ceil(prog().target / G.cap))}`, G.W - G.right, G.top * .5);
+  px.textAlign = "left"; px.fillText(cur().label, G.left, G.top * .5);
+}
+
+function drawSym(x, i, t) {
+  const v = cur(), p = prep(v), q = place(i);
+  x.save(); x.translate(q.x + G.sw / 2, q.y + q.s / 2); x.rotate(q.rot); x.translate(-G.sw / 2, -q.s / 2);
+  const sc = q.s; let pen = null;
+  if (p.kind === "text") {
+    const k = sc / p.bh, cut = p.bw * t;
+    x.drawImage(p.c, p.x0, p.y0, Math.max(1, cut), p.bh, 0, 0, Math.max(1, cut) * k, sc);
+    if (t < 1) { let col = Math.min(p.bw - 1, Math.floor(cut)), m = -1; for (let d = 0; d < 40 && m < 0; d++) { m = p.mid[p.x0 + Math.max(0, col - d)]; } pen = [cut * k, m >= 0 ? (m - p.y0) * k : sc / 2]; }
+  } else {
+    x.strokeStyle = S.ink; x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = Math.max(1.6, p.width * sc);
+    const lim = p.total * t; let last = -1;
+    x.beginPath();
+    for (const [si, k, start, L] of p.segs) {
+      if (start > lim) break;
+      const a = p.st[si][Math.max(0, k - 1)], b = p.st[si][k], f = L ? Math.min(1, (lim - start) / L) : 1;
+      const ex = a[0] + (b[0] - a[0]) * f, ey = a[1] + (b[1] - a[1]) * f;
+      if (si !== last) { x.moveTo(a[0] * sc, a[1] * sc); last = si; }
+      x.lineTo(ex * sc, ey * sc); pen = [ex * sc, ey * sc];
+    }
+    x.stroke();
+    if (t >= 1) pen = null;
+  }
+  if (pen) { x.fillStyle = S.ink; x.beginPath(); x.arc(pen[0], pen[1], Math.max(3, sc * .06), 0, 7); x.fill(); x.strokeStyle = "#f2a33a"; x.lineWidth = 2; x.stroke(); }
+  x.restore();
+}
+
+function pageOf(count) { const P = prog(); return count >= P.target ? Math.floor((Math.max(1, count) - 1) / G.cap) : Math.floor(count / G.cap); }
+function renderBase() {
+  geom(); sizeCanvas(pc, px); sizeCanvas(lc, lx);
+  const P = prog(), pg = pageOf(P.count); drawPaper(pg);
+  for (let i = pg * G.cap; i < Math.min(P.count, (pg + 1) * G.cap); i++) drawSym(px, i, 1);
+}
+
+let phase = "ready", t0 = 0, el = 0, prev = performance.now();
+function setPhase(p, d) { phase = p; el = 0; t0 = d || 0; }
+function ui() {
+  const P = prog(), per = S.draw + S.rest;
+  $("n").textContent = fmt(P.count); $("tgtTxt").textContent = fmt(P.target);
+  $("bar").style.width = Math.min(100, P.count / P.target * 100) + "%";
+  let s;
+  if (P.count >= P.target) s = `All ${fmt(P.target)} written`;
+  else if (paused) s = "Paused";
+  else if (away && Date.now() < away.until) s = `${fmt(away.n)} written while you were away`;
+  else if (phase === "ready") s = `Starting in ${Math.max(1, Math.ceil(t0 - el))}`;
+  else if (phase === "draw") s = `Writing number ${fmt(P.count + 1)}`;
+  else s = `Next in ${Math.max(1, Math.ceil(S.rest - el))}`;
+  $("status").textContent = s;
+  const left = Math.max(0, (P.target - P.count) * per - (phase === "draw" ? el : 0)), m = Math.ceil(left / 60);
+  const tl = P.count >= P.target ? "Complete" : m < 2 ? "under a minute left" : m < 60 ? `about ${m} min left` : `about ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min left`;
+  $("meta").textContent = `Page ${fmt(pageOf(P.count) + 1)} of ${fmt(Math.ceil(P.target / G.cap))}  ·  ${tl}`;
+  $("pp").textContent = paused ? "Resume" : "Pause";
+}
+function frame(now) {
+  const dt = Math.min(.1, (now - prev) / 1000); prev = now;
+  const P = prog();
+  lx.clearRect(0, 0, G.W, G.H);
+  if (!paused && P.count < P.target) {
+    el += dt;
+    if (phase === "ready" && el >= t0) setPhase("draw");
+    else if (phase === "draw" && el >= S.draw) {
+      drawSym(px, P.count, 1); P.count++; anchor();
+      setPhase(P.count >= P.target ? "done" : "rest");
+    } else if (phase === "rest" && el >= S.rest) {
+      if (P.count % G.cap === 0) renderBase();
+      setPhase("draw");
+    }
+  }
+  if (phase === "draw" && P.count < P.target) drawSym(lx, P.count, Math.min(1, el / S.draw));
+  ui(); requestAnimationFrame(frame);
+}
+
+function chips() {
+  const box = $("chips"); box.textContent = "";
+  for (const v of all()) { const b = document.createElement("button"); b.type = "button"; b.textContent = v.label; b.setAttribute("aria-pressed", v.id === S.variant); b.onclick = () => choose(v.id); box.append(b); }
+  $("rm").hidden = !S.custom.some(v => v.id === S.variant);
+  const ink = $("inks"); ink.textContent = "";
+  for (const [n, c] of INKS) { const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", n + " ink"); b.setAttribute("aria-pressed", c === S.ink); b.onclick = () => { S.ink = c; save(); chips(); renderBase(); }; ink.append(b); }
+  $("target").value = prog().target;
+}
+function choose(id) { S.variant = id; anchor(); chips(); renderBase(); setPhase("ready", 2); }
+
+async function wake() { try { if (!paused && !wl && "wakeLock" in navigator && document.visibilityState === "visible") { wl = await navigator.wakeLock.request("screen"); wl.addEventListener("release", () => { wl = null; }); } } catch (e) {} }
+function sleep() { try { if (wl) wl.release(); } catch (e) {} wl = null; }
+const togglePause = () => { paused = !paused; S.paused = paused; anchor(); if (paused) sleep(); else wake(); ui(); };
+$("pp").onclick = togglePause;
+function catchUp() {
+  const P = prog();
+  if (paused || P.count >= P.target || !S.run || S.run.id !== S.variant) return false;
+  const extra = Math.floor((Date.now() - S.run.t) / 1000 / (S.draw + S.rest));
+  if (extra < 1) return false;
+  const before = P.count;
+  P.count = Math.min(P.target, Math.max(P.count, S.run.n + extra));
+  anchor(); renderBase();
+  away = {n:P.count - before, until:Date.now() + 6000};
+  setPhase(P.count >= P.target ? "done" : "ready", 1.5);
+  return true;
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { catchUp(); wake(); } });
+document.addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|BUTTON/.test(e.target.tagName)) { e.preventDefault(); togglePause(); } });
+let armed = 0;
+$("over").onclick = () => {
+  if (Date.now() - armed > 3000) { armed = Date.now(); $("over").textContent = "Tap again to start over"; setTimeout(() => $("over").textContent = "Start over", 3000); return; }
+  armed = 0; prog().count = 0; anchor(); $("over").textContent = "Start over"; renderBase(); setPhase("ready", 3);
+};
+$("draw").oninput = e => { S.draw = +e.target.value; $("drawOut").value = S.draw + " s"; anchor(); };
+$("rest").oninput = e => { S.rest = +e.target.value; $("restOut").value = S.rest + " s"; anchor(); };
+$("target").onchange = e => { const v = Math.max(1, Math.min(100000, Math.round(+e.target.value || 1000))); e.target.value = v; prog().target = v; anchor(); renderBase(); if (prog().count < v && phase === "done") setPhase("ready", 2); };
+$("addf").onsubmit = e => {
+  e.preventDefault(); const t = $("addname").value.trim(); if (!t) { $("addname").focus(); return; }
+  const v = {id:"t" + Date.now(), kind:"text", label:t}; S.custom.push(v); $("addname").value = ""; choose(v.id);
+};
+$("rm").onclick = () => { const id = S.variant; S.custom = S.custom.filter(v => v.id !== id); delete S.prog[id]; S.variant = "combo"; anchor(); chips(); renderBase(); setPhase("ready", 2); };
+
+const padc = $("padc"), padx = padc.getContext("2d"); let pad = [], pcur = null;
+function padSize() { const r = padc.getBoundingClientRect(), d = devicePixelRatio || 1; padc.width = r.width * d; padc.height = r.height * d; padx.setTransform(d, 0, 0, d, 0, 0); padDraw(); }
+function padDraw() { const r = padc.getBoundingClientRect(); padx.clearRect(0, 0, r.width, r.height); padx.strokeStyle = "#1b2f8f"; padx.lineWidth = 5; padx.lineCap = padx.lineJoin = "round"; for (const s of pad) { padx.beginPath(); s.forEach((p, i) => i ? padx.lineTo(p[0], p[1]) : padx.moveTo(p[0], p[1] + .01)); if (s.length === 1) padx.lineTo(s[0][0] + .1, s[0][1]); padx.stroke(); } }
+const ppos = e => { const r = padc.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+padc.onpointerdown = e => { padc.setPointerCapture(e.pointerId); pcur = [ppos(e)]; pad.push(pcur); $("perr").textContent = ""; padDraw(); };
+padc.onpointermove = e => { if (!pcur) return; const q = ppos(e), l = pcur[pcur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) >= 2) { pcur.push(q); padDraw(); } };
+padc.onpointerup = padc.onpointercancel = () => { pcur = null; };
+$("drawbtn").onclick = () => { $("pad").hidden = false; pad = []; padSize(); padc.scrollIntoView({block:"nearest", behavior:"smooth"}); };
+$("pundo").onclick = () => { pad.pop(); padDraw(); };
+$("pclear").onclick = () => { pad = []; padDraw(); };
+$("pcancel").onclick = () => { $("pad").hidden = true; };
+$("psave").onclick = () => {
+  if (!pad.length) { $("perr").textContent = "Draw something first"; return; }
+  const P = pad.flat(), w = 5; let x0 = Math.min(...P.map(p => p[0])) - w, x1 = Math.max(...P.map(p => p[0])) + w, y0 = Math.min(...P.map(p => p[1])) - w, y1 = Math.max(...P.map(p => p[1])) + w;
+  const H = Math.max(y1 - y0, 20), W = Math.max(x1 - x0, 10);
+  const v = {id:"d" + Date.now(), kind:"path", label:($("padname").value.trim() || "My symbol"), aspect:+(W / H).toFixed(3), width:+(w / H).toFixed(4), strokes:pad.map(s => s.flatMap(p => [Math.round((p[0] - x0) / H * 1000), Math.round((p[1] - y0) / H * 1000)]))};
+  S.custom.push(v); $("pad").hidden = true; choose(v.id);
+};
+
+$("draw").value = S.draw; $("drawOut").value = S.draw + " s"; $("rest").value = S.rest; $("restOut").value = S.rest + " s";
+const ro = new ResizeObserver(() => renderBase()); ro.observe(book);
+chips(); renderBase(); if (!catchUp()) setPhase("ready", 2); wake();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+document.fonts && document.fonts.ready.then(() => { for (const k in cache) if (cache[k].kind === "text") delete cache[k]; renderBase(); });
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
